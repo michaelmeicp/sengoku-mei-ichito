@@ -1,0 +1,12 @@
+{
+  "name": "sengoku-mei-ichito",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test engine.test.js scripts/play-qa-*.test.mjs",
+    "test:engine": "node --test engine.test.js",
+    "test:qa": "node --test scripts/play-qa-*.test.mjs",
+    "start": "python3 -m http.server 8090"
+  }
+}
