@@ -25,7 +25,9 @@ jobs:
       - run: |
           mkdir _site
           cp index.html styles.css app.js engine.js data.js cartography.js CREDITS.md _site/
+          cp battlefield.js battlefield-engine.js battlefield.css _site/
           cp -r assets _site/
+          node scripts/build-offline-battle.mjs _site/play-offline.html
           mkdir _site/docs
           cp docs/ASSET_NOTES.md docs/HISTORICAL_CONTEXT.md docs/ART_EXPANSION_*.md docs/ROSTER_EXPANSION.tsv docs/art-contact.webp docs/art-manifest.sha256 _site/docs/
       - uses: actions/upload-pages-artifact@v3

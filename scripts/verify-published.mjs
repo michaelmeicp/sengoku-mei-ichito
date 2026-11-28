@@ -4,7 +4,7 @@ import {readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 const base = new URL(process.argv[2] || 'https://michaelmeicp.github.io/sengoku-mei-ichito/');
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
-const paths = ['','data.js','engine.js','app.js','cartography.js','styles.css','assets/crest.svg','assets/cover.webp',
+const paths = ['','data.js','engine.js','app.js','cartography.js','styles.css','battlefield.js','battlefield-engine.js','battlefield.css','assets/crest.svg','assets/cover.webp',
  ...Object.keys(OFFICERS).map(id=>'assets/portraits/'+id+'.webp')];
 const checks = await Promise.all(paths.map(async path => {
   const url = new URL(path,base);

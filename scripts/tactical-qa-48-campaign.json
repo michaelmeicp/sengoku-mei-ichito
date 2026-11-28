@@ -1,0 +1,424 @@
+{
+  "version": 1,
+  "seed": 601,
+  "rng": 465326075,
+  "difficulty": "standard",
+  "turn": 2,
+  "ap": 3,
+  "gold": 379,
+  "food": 592,
+  "castleSeed": "owari",
+  "weather": "雨",
+  "castles": {
+    "odani": {
+      "owner": "azai",
+      "troops": 601,
+      "order": 72,
+      "wall": 32,
+      "farm": 1,
+      "market": 1
+    },
+    "ogaki": {
+      "owner": "saito",
+      "troops": 456,
+      "order": 72,
+      "wall": 20,
+      "farm": 1,
+      "market": 1
+    },
+    "inabayama": {
+      "owner": "saito",
+      "troops": 898,
+      "order": 71,
+      "wall": 49,
+      "farm": 1,
+      "market": 1
+    },
+    "inuyama": {
+      "owner": "mei",
+      "troops": 839,
+      "order": 63,
+      "wall": 13,
+      "farm": 1,
+      "market": 1
+    },
+    "komaki": {
+      "owner": "mei",
+      "troops": 60,
+      "order": 71,
+      "wall": 20,
+      "farm": 1,
+      "market": 2
+    },
+    "kiyosu": {
+      "owner": "oda",
+      "troops": 561,
+      "order": 72,
+      "wall": 20,
+      "farm": 1,
+      "market": 1
+    },
+    "okazaki": {
+      "owner": "matsudaira",
+      "troops": 462,
+      "order": 71,
+      "wall": 20,
+      "farm": 1,
+      "market": 1
+    },
+    "iinoya": {
+      "owner": "matsudaira",
+      "troops": 495,
+      "order": 72,
+      "wall": 32,
+      "farm": 1,
+      "market": 1
+    },
+    "kakegawa": {
+      "owner": "imagawa",
+      "troops": 456,
+      "order": 72,
+      "wall": 20,
+      "farm": 1,
+      "market": 1
+    },
+    "sunpu": {
+      "owner": "imagawa",
+      "troops": 700,
+      "order": 71,
+      "wall": 20,
+      "farm": 1,
+      "market": 1
+    },
+    "kofu": {
+      "owner": "takeda",
+      "troops": 786,
+      "order": 72,
+      "wall": 20,
+      "farm": 1,
+      "market": 1
+    },
+    "kasugayama": {
+      "owner": "uesugi",
+      "troops": 786,
+      "order": 72,
+      "wall": 32,
+      "farm": 1,
+      "market": 1
+    }
+  },
+  "officers": {
+    "mei": {
+      "owner": "mei",
+      "used": false
+    },
+    "nobunaga": {
+      "owner": "oda",
+      "used": false
+    },
+    "katsuie": {
+      "owner": "mei",
+      "used": false
+    },
+    "mitsuhide": {
+      "owner": "saito",
+      "used": false
+    },
+    "tokichiro": {
+      "owner": "mei",
+      "used": false
+    },
+    "ieyasu": {
+      "owner": "matsudaira",
+      "used": false
+    },
+    "naotora": {
+      "owner": "matsudaira",
+      "used": false
+    },
+    "yoshimoto": {
+      "owner": "imagawa",
+      "used": false
+    },
+    "shingen": {
+      "owner": "takeda",
+      "used": false
+    },
+    "kenshin": {
+      "owner": "uesugi",
+      "used": false
+    },
+    "tatsuoki": {
+      "owner": "saito",
+      "used": false
+    },
+    "nagamasa": {
+      "owner": "azai",
+      "used": false
+    },
+    "takenaka": {
+      "owner": "mei",
+      "used": false
+    },
+    "kuroda": {
+      "owner": "mei",
+      "used": false
+    },
+    "hachisuka": {
+      "owner": "mei",
+      "used": false
+    },
+    "maeda": {
+      "owner": "mei",
+      "used": false
+    },
+    "niwa": {
+      "owner": "oda",
+      "used": false
+    },
+    "takigawa": {
+      "owner": "mei",
+      "used": false
+    },
+    "sakuma": {
+      "owner": "oda",
+      "used": false
+    },
+    "ikeda": {
+      "owner": "mei",
+      "used": false
+    },
+    "honda": {
+      "owner": "matsudaira",
+      "used": false
+    },
+    "sakakibara": {
+      "owner": "matsudaira",
+      "used": false
+    },
+    "sakai": {
+      "owner": "matsudaira",
+      "used": false
+    },
+    "ishikawa": {
+      "owner": "matsudaira",
+      "used": false
+    },
+    "asahina": {
+      "owner": "imagawa",
+      "used": false
+    },
+    "ujizane": {
+      "owner": "imagawa",
+      "used": false
+    },
+    "okabe": {
+      "owner": "imagawa",
+      "used": false
+    },
+    "udono": {
+      "owner": "imagawa",
+      "used": false
+    },
+    "sena": {
+      "owner": "imagawa",
+      "used": false
+    },
+    "sanada": {
+      "owner": "takeda",
+      "used": false
+    },
+    "yamagata": {
+      "owner": "takeda",
+      "used": false
+    },
+    "baba": {
+      "owner": "takeda",
+      "used": false
+    },
+    "kosaka": {
+      "owner": "takeda",
+      "used": false
+    },
+    "katsuyori": {
+      "owner": "takeda",
+      "used": false
+    },
+    "naoe": {
+      "owner": "uesugi",
+      "used": false
+    },
+    "kakizaki": {
+      "owner": "uesugi",
+      "used": false
+    },
+    "usami": {
+      "owner": "uesugi",
+      "used": false
+    },
+    "amakasu": {
+      "owner": "uesugi",
+      "used": false
+    },
+    "tomonobu": {
+      "owner": "uesugi",
+      "used": false
+    },
+    "ando": {
+      "owner": "saito",
+      "used": false
+    },
+    "inaba": {
+      "owner": "saito",
+      "used": false
+    },
+    "ujiie": {
+      "owner": "saito",
+      "used": false
+    },
+    "hineno": {
+      "owner": "saito",
+      "used": false
+    },
+    "isono": {
+      "owner": "azai",
+      "used": false
+    },
+    "akao": {
+      "owner": "azai",
+      "used": false
+    },
+    "kaiho": {
+      "owner": "azai",
+      "used": false
+    },
+    "amenomori": {
+      "owner": "azai",
+      "used": false
+    },
+    "endo": {
+      "owner": "azai",
+      "used": false
+    }
+  },
+  "treaties": {},
+  "npcDeals": {},
+  "npc": {
+    "oda": {
+      "gold": 151,
+      "food": 332
+    },
+    "matsudaira": {
+      "gold": 194,
+      "food": 369
+    },
+    "imagawa": {
+      "gold": 194,
+      "food": 366
+    },
+    "takeda": {
+      "gold": 151,
+      "food": 328
+    },
+    "uesugi": {
+      "gold": 151,
+      "food": 328
+    },
+    "saito": {
+      "gold": 194,
+      "food": 362
+    },
+    "azai": {
+      "gold": 151,
+      "food": 331
+    }
+  },
+  "log": [
+    {
+      "turn": 1,
+      "kind": "economy",
+      "title": "月結 · 兵糧出納",
+      "text": "金 +97；產糧 89、駐軍耗糧 18、盟約貿易 0；糧淨額 +71。"
+    },
+    {
+      "turn": 1,
+      "kind": "milestone",
+      "title": "壹 · 梅旗立足",
+      "text": "兩座城相望，可以調兵輪替，不必讓後方空虛。"
+    },
+    {
+      "turn": 1,
+      "kind": "battle",
+      "title": "犬山城之役 · 攻方取城",
+      "text": "梅家 → 織田家；領地易主。轉仕：柴田勝家、瀧川一益、池田恒興。"
+    },
+    {
+      "turn": 1,
+      "kind": "govern",
+      "title": "小牧山城 · 開設市集",
+      "text": "竹中半兵衛主持，支金 65、糧 0。商業升至 2 級，市券回收 17 金。"
+    },
+    {
+      "turn": 1,
+      "kind": "story",
+      "title": "序章 · 尾張風起",
+      "text": "永祿三年架空戰局。梅一刀與木下藤吉郎在小牧山展旗，旌旗之外，七家各有盤算。"
+    }
+  ],
+  "reports": [
+    {
+      "title": "犬山城之役 · 攻方取城",
+      "lines": [
+        "軍議｜梅家從小牧山城出兵 900，運糧 99；目標駐軍 383。",
+        "接戰｜渡口／晴；足輕以魚鱗展開。野戰勢 1896 對 480。",
+        "戰法｜梅一刀 · 一刀定陣（10 級）：野戰 +19%；破城 +14%；損兵 -12%；軍糧 0%。",
+        "戰法｜木下藤吉郎 · 墨俣兵站（6 級）：野戰 +1%；破城 +9%；損兵 -2%；軍糧 -11%。",
+        "野戰｜擊退城外守軍，推至城門。",
+        "攻城｜破城勢 2219 對守禦 359；城門失守，守軍退散。",
+        "點兵｜出陣軍損 61，839 人留駐新城。守軍損 230，餘 153 人撤離。",
+        "人事｜柴田勝家、瀧川一益、池田恒興轉仕梅家，下月可任職。"
+      ],
+      "win": true,
+      "turn": 1,
+      "attacker": "mei",
+      "defender": "oda",
+      "from": "komaki",
+      "to": "inuyama",
+      "attackerLost": 61,
+      "defenderLost": 230,
+      "fieldWon": true,
+      "role": "attack"
+    }
+  ],
+  "event": {
+    "id": "engineers",
+    "title": "匠人集會",
+    "text": "兩名匠首，一人擅長工事，一人熟悉市集。",
+    "choices": [
+      {
+        "id": "stone",
+        "label": "留築城匠",
+        "hint": "首城城防 +11"
+      },
+      {
+        "id": "stall",
+        "label": "留市集匠",
+        "hint": "首城商業 +1；金 −20"
+      }
+    ]
+  },
+  "milestones": [
+    "foothold"
+  ],
+  "status": "playing",
+  "ferryUntil": 0,
+  "standing": {
+    "oda": 5,
+    "matsudaira": 40,
+    "imagawa": 40,
+    "takeda": 10,
+    "uesugi": 36,
+    "saito": 8,
+    "azai": 52
+  }
+}

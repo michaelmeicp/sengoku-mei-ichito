@@ -15,6 +15,7 @@ const lookup=(obj)=>items(obj).map(x=>[x.id,x.name]);
 const statboxes=rows=>'<div class="values">'+rows.map(([k,n])=>'<div><small>'+v(k)+'</small><b>'+v(n)+'</b></div>').join('')+'</div>';
 const tabs={map:['軍圖','Campaign map'],officers:['武將','Retainers'],govern:['內政','Administration'],war:['出陣','War council'],diplo:['外交','Diplomacy'],journal:['軍記','Chronicle']};
 const hints=['先在軍圖點一座城，再打開「內政」，用一道軍令充實根基。','打開「出陣」挑選主將、兵種和陣形，預覽兵糧與勝算後才決定。','月底用「推進一月」結算收支。鄰國也會行動，留意軍記和新來的使者。'];
+let battlefieldCleanup=null, battlefieldLoading=false;
 let S=null,saved=false,tab='map',city='komaki',zoom=0,war={},governor='',counterparty='azai',policyMode='all',offFilter='all',offQuery='',difficulty='standard',title=true,guide=true,page=0,imported=null,autosaveIssue='',dialogFocus=null,lastAction='',toastTimer,homeCity='komaki',lastStatus='';
 const rawStorage=()=>{try{return localStorage.getItem(key)}catch{return null}};
 const archiveKey=key+'.archive.v1';
@@ -34,7 +35,7 @@ const seasonText=c=>({spring:'春',summer:'夏',autumn:'秋',fall:'秋',winter:'
 const cal=()=>E.calendar(S);
 function faction(id){return D.FACTIONS[id]??{id,name:'無主',style:'',color:'#7a876c',description:''}}
 const overview=()=>Object.values(S.castles);
-function splash(){title=true;const ret=hasSaved();M.innerHTML='<section class="landing"><img class="cover" src="./assets/cover.webp" alt="" fetchpriority="high"><header class="lhead">'+brand()+'<span class="kicker">A SENGOKU STRATEGY CHRONICLE</span></header><div class="lbody"><div class="ltxt"><div class="eyebrow">第一戰役 &nbsp;／&nbsp; 尾張風起</div><h1><small>戰國</small>梅一刀</h1><p class="poem">一枝寒梅，一城起兵。</p><p class="intro">永祿年間，諸家隔山川相望。你握有小牧山城，也握有一封尚未寫完的軍令。</p><div class="lacts">'+(ret?btn('resume','續讀軍記',{cl:'btn primary',icon:'book'}):'')+btn('new',ret?'另開新局':'開啟戰役',{cl:ret?'btn':'btn primary',icon:'flag'})+btn('help','遊玩指南',{icon:'scroll'})+(ret?btn('archives','歷次軍記',{icon:'book'}):'')+'</div></div></div><span class="sealTag">尾張風起</span><footer class="lfoot"><span class="story">永祿三年 · 架空戰記</span><span>單人策略 ／ 本機存檔</span></footer></section>';window.scrollTo(0,0)}
+function splash(){title=true;const ret=hasSaved();M.innerHTML='<section class="landing"><img class="cover" src="./assets/cover.webp" alt="" fetchpriority="high"><header class="lhead">'+brand()+'<span class="kicker">A SENGOKU STRATEGY CHRONICLE</span></header><div class="lbody"><div class="ltxt"><div class="eyebrow">第一戰役 &nbsp;／&nbsp; 尾張風起</div><h1><small>戰國</small>梅一刀</h1><p class="poem">一枝寒梅，一城起兵。</p><p class="intro">親自指揮梅一刀的部隊。奪關前先讀地勢，用步兵、弓隊和騎馬互相掩護。</p><div class="lacts">'+btn('battlefield','立即出陣',{cl:'btn primary',icon:'war'})+(ret?btn('resume','續讀軍記',{icon:'book'}):'')+btn('new',ret?'另開戰役':'開啟戰役',{cl:'btn',icon:'flag'})+btn('help','遊玩指南',{icon:'scroll'})+(ret?btn('archives','歷次軍記',{icon:'book'}):'')+'</div></div></div><span class="sealTag">尾張風起</span><footer class="lfoot"><span class="story">永祿三年 · 架空戰記</span><span>單人策略 ／ 本機存檔</span></footer></section>';window.scrollTo(0,0)}
 function newDialog(){difficulty='standard';modal('立下家名','<div class="help">'+kicker('Campaign 01  /  Owari')+'<h3>尾張風起</h3><p>從尾張小牧山城出發。十二座城、八大勢力、'+items(D.OFFICERS).length+' 位武將，皆有各自的盤算。梅一刀與木下藤吉郎已在本陣候命。</p><p>每月三道軍令。奪得稻葉山城、掌控至少七城，並守到第十二回合，即可開創霸業。失去最後一城則家運告終。</p></div><div class="divider"></div>'+field('戰役難度',select('difficulty',[['standard','標準・風起'],['hard','困難・風烈']],'standard'))+'<p id="diff-hint" class="formNote">標準：有餘裕先經營領地，再組織出征。</p>'+field('戰役種子（相同命令可重現）','<input type="number" min="1" max="2147483647" value="1560" data-field="seed">')+'<label class="row note"><input type="checkbox" data-field="guide" checked> 顯示前三月玩法提示</label>'+(hasSaved()?'<p class="flash">建立新局前，原進度會保存在「歷次軍記」。可隨時返回續讀。</p>':'')+'<div class="actionbar">'+btn('launch',hasSaved()?'保留舊卷並開戰':'起兵・進入軍圖',{cl:'btn primary',icon:'flag'})+btn('close','返回')+'</div>')}
 function launch(){const diff=$('[data-field=difficulty]')?.value??'standard';guide=$('[data-field=guide]')?.checked!==false;const seed=Number(fld('seed'));if(!Number.isInteger(seed)||seed<1||seed>2147483647){toast('種子請輸入 1 至 2147483647 的整數。',true);return}try{preserveCurrent()}catch(err){toast('無法備份現有軍記，未另開戰役。'+err.message,true);return}S=E.newGame({difficulty:diff,seed});lastStatus=S.status;lastAction='';title=false;tab='map';zoom=0;city=homeCity;war={};page=0;close();settingsWrite();save();render();window.scrollTo(0,0)}
 function resume(){try{S=E.importSave(rawStorage());title=false;tab='map';zoom=0;city=owns()[0]??'komaki';war={};lastStatus=S.status;settingsRead();render();window.scrollTo(0,0)}catch(e){modal('無法讀取軍記','<p>存檔未被覆寫。可先匯出原始內容備份，再另開新局。</p><p class="note">'+esc(e.message)+'</p><div class="actionbar">'+btn('export-raw','匯出原始備份')+btn('new','另開新局')+'</div>')}}
@@ -115,7 +116,24 @@ function importDialog(){modal('匯入軍記','<p class="brief">選取已匯出�
 function exportText(text){if(typeof text!=='string')return;const url=URL.createObjectURL(new Blob([text],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='梅紋軍記-'+(S?'第'+S.turn+'月':'原始')+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);toast('軍記檔案已交給瀏覽器下載。')}
 function submit(action){try{S=E.apply(S,action);save();if(action.type==='attack'&&S.reports[0]){render();report(0);return}if(action.type==='end'){page=0;war={};governor=''}render();const log=S.log?.[0];toast(action.type==='end'?'已進入第 '+S.turn+' 月'+(S.event?'，有民情待議。':'。'):(log?.title??'命令已執行。'));if(S.status==='won'||S.status==='lost')window.scrollTo({top:0,behavior:'auto'});}catch(e){toast(e.message,true)}}
 function nav(to){if(!tabs[to])return;tab=to;render();window.scrollTo(0,0)}
+async function openBattlefield(){
+ if(battlefieldLoading||battlefieldCleanup)return;
+ battlefieldLoading=true;
+ try{
+   const mod=await import('./battlefield.js');
+   clearTimeout(toastTimer); $('#toast').className='';
+   window.scrollTo(0,0);
+   battlefieldCleanup=mod.mountBattlefield({host:M,onExit:()=>{
+     const unmount=battlefieldCleanup;battlefieldCleanup=null;
+     if(typeof unmount==='function')unmount();
+     splash();
+     M.querySelector('[data-act=battlefield]')?.focus({preventScroll:true});
+   }})??(()=>{});
+ }catch(err){console.error(err);splash();toast('戰場載入失敗，請重新整理再試。',true)}
+ finally{battlefieldLoading=false}
+}
 function act(id,val,el){switch(id){
+case 'battlefield':void openBattlefield();break;
 case 'archives':archiveDialog();break;case 'archive-load':loadArchived(Number(val));break;case 'archive-export':try{exportText(archives()[Number(val)].raw)}catch(err){toast(err.message,true)}break;case 'close':close();break;case 'new':newDialog();break;case 'launch':launch();break;case 'resume':resume();break;case 'help':help();break;case 'settings':settings();break;case 'title':close();splash();break;
 case 'nav':nav(val);break;case 'city':city=val;render();break;case 'officer':officer(val);break;case 'off-prev':case 'off-next':case 'off-page':openRosterPage(Number(val));break;case 'off-clear':{offQuery='';offFilter='all';offFaction='all';offPage=0;for(const [name,value] of [['off-query',''],['off-faction','all'],['off-filter','all']])document.querySelector('[data-field="'+name+'"]').value=value;redrawRoster();document.querySelector('[data-field=off-query]')?.focus({preventScroll:true});break}case 'dismiss-guide':guide=false;settingsWrite();render();break;
 case 'to-war':{const from=E.neighbors(val).find(id=>owns().includes(id));if(from){war={from,to:val};nav('war')}else{toast('這座城與本家領地沒有直達道路，必須先打通鄰城。',true)}break}
